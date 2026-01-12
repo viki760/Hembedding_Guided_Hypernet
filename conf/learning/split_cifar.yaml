@@ -1,0 +1,13 @@
+epoch: 10
+# batch_size: 20000
+# lr: 0.025
+
+batch_size: 32
+lr: 0.001
+
+optimizer:
+  # https://hydra.cc/docs/1.3/advanced/instantiate_objects/overview/#partial-instantiation
+  # _partial_: true 
+  _target_: torch.optim.Adam
+  lr: ${learning.lr}
+  betas: [ 0.9, 0.999 ]

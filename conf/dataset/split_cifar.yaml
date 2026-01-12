@@ -1,0 +1,5 @@
+name: split_cifar
+root_dir: "/path/to/data/cifar"
+num_tasks: 11 # number of tasks, cifar10 will be added only if num_tasks == 11
+num_classes_per_task: 10
+num_workers: 0

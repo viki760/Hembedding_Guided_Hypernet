@@ -1,0 +1,5 @@
+name: split_imagenet_r_5tasks
+root_dir: "/path/to/data/imagenet-r"
+num_tasks: 5
+num_classes_per_task: 40
+num_workers: 0

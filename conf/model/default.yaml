@@ -1,0 +1,6 @@
+task_emb_dim: 32
+chunk_size: 7000
+chunk_emb_dim: 32
+hnet:
+  layers: [ ] # no hidden layers, control parameter size of hnet
+beta: 0.0075

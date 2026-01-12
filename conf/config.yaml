@@ -1,0 +1,54 @@
+_note: "debug"
+dry_run: False
+break_on_batch: -1
+
+defaults:
+  # - dataset: split_imagenet_r
+  - dataset: split_imagenet_r_5tasks
+  # - dataset: split_cifar
+  # - dataset: split_domainnet
+  
+  - learning: ${dataset}
+  - model: default
+
+  # https://hydra.cc/docs/advanced/defaults_list/#interpolation-in-the-defaults-list
+  # - _self_ # by default as the last one
+
+
+seed: 42
+device: cuda
+
+save_dir: "./checkpoints"
+resume_from_task_id: -1
+resume_from_checkpoint_path: ""
+
+
+# Place where all logs & cache go 
+hydra:
+  run:
+    # dir: ${workdir}/${data.dataset}/${memo}
+    # dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    # dir: outputs/${data.dataset}/${now:%Y-%m-%d}/${now:%H-%M-%S}-${hydra.job.override_dirname}
+    # dir: outputs/${dataset_name}/${now:%Y-%m-%d}/${now:%H-%M-%S}=${note}
+    dir: outputs_vit_lora_H_embedding/${dataset.name}/${now:%Y-%m-%d}/${now:%H-%M-%S}：${hydra.job.override_dirname}
+  # output_subdir: .hydra-${seed}
+  job:
+    chdir: True
+    config:
+      override_dirname:
+        # https://hydra.cc/docs/1.1/configure_hydra/workdir/#using-hydrajoboverride_dirname
+        exclude_keys:
+          - log_interval_inner
+          - eval_interval
+
+emb_reg:
+  temb_size: None
+  emb_beta: 0.05
+  emb_data_size: 1000
+  emb_mode: direct
+  emb_epsilon: 0.01
+  normalize_feature_for_Hscore: True
+  emb_lr: 0.001
+  emb_num_iter: 2000
+  HGR_epochs: 100
+  HGR_learning_rate: 0.001
